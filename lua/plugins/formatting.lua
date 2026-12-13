@@ -13,8 +13,11 @@ return {
 				cuda = { "clang-format" },
 			},
 			formatters = {
+				isort = {
+					prepend_args = { "--profile", "black", "--line-length", "79" },
+				},
 				black = {
-					prepend_args = { "--line-length", "120" },
+					prepend_args = { "--line-length", "79", "--preview", "--enable-unstable-feature", "string_processing" },
 				},
 				["clang-format"] = {
 					prepend_args = { "-fallback-style=Google" },
@@ -23,7 +26,7 @@ return {
 			format_on_save = {
 				lsp_fallback = true,
 				async = false,
-				timeout_ms = 500,
+				timeout_ms = 2500,
 			},
 		})
 
@@ -31,7 +34,7 @@ return {
 			conform.format({
 				lsp_fallback = true,
 				async = false,
-				timeout_ms = 500,
+				timeout_ms = 2500,
 			})
 		end, { desc = "Format file or range (in visual mode)" })
 	end,

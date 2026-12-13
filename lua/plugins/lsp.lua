@@ -27,8 +27,19 @@ return {
 		},
 		config = function()
 			require("mason-lspconfig").setup({
-				ensure_installed = { "clangd", "pyright", "lua_ls" },
+				ensure_installed = { "clangd", "pyright", "ruff", "lua_ls" },
 			})
+			vim.lsp.config("ruff", {
+				init_options = {
+					settings = {
+						lineLength = 79,
+						lint = {
+							select = { "E", "W", "F", "N" },
+						},
+					},
+				},
+			})
+			vim.lsp.enable("ruff")
 			vim.lsp.config("clangd", {
 				filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
 			})
